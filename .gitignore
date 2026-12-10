@@ -1,0 +1,12 @@
+.celltwin/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+build/
+node_modules/
+*.blend1
+artifacts/
+.DS_Store
