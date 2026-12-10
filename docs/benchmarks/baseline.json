@@ -1,0 +1,590 @@
+{
+  "metadata": {
+    "python": "3.14.4 (v3.14.4:23116f998f6, Apr  7 2026, 09:45:22) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "scipy": "1.18.1",
+    "sqlite": "3.50.4",
+    "cpu_model": null,
+    "physical_memory_bytes": null,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "logical_cpus": 10,
+    "git_revision": "461333ca4d5172c4748400cae6d9704287abdb12",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null
+    },
+    "opencv_threads": 10
+  },
+  "seed": 7,
+  "simulation_config": {
+    "image_size_px": [
+      320,
+      240
+    ],
+    "kinds": [
+      "nominal",
+      "bulge",
+      "dent"
+    ],
+    "with_masks": false,
+    "cell_spacing_ns": 2000000000
+  },
+  "pipeline_config": {
+    "inspection_budget_ns": 10000000000,
+    "sync_tolerance_ns": 1000000,
+    "queue_maxsize": 8,
+    "min_views": 3,
+    "min_coverage": 0.8,
+    "max_reprojection_rms_px": 1.0,
+    "voxel_size_mm": 1.0,
+    "use_native": false,
+    "criteria": {
+      "diameter_mm": {
+        "nominal": 46.0,
+        "tolerance": 0.15
+      },
+      "height_mm": {
+        "nominal": 80.0,
+        "tolerance": 0.15
+      }
+    }
+  },
+  "profile_vision_calls_excluded": true,
+  "generation_total_ns": 479266333,
+  "rendering_profile": {
+    "render_cell_image": {
+      "calls": 12,
+      "cumulative_s": 0.201132583
+    },
+    "render_background": {
+      "calls": 4,
+      "cumulative_s": 0.024373541000000002
+    },
+    "render_board_image": {
+      "calls": 24,
+      "cumulative_s": 0.19350391700000003
+    }
+  },
+  "render_raw_ns": {
+    "render_cell_image": [
+      11345208,
+      11578083,
+      11747458,
+      11498583,
+      21401125,
+      20951083,
+      21556750,
+      21944625,
+      17739333,
+      18524291,
+      17349958,
+      18021750
+    ],
+    "render_board_image": [
+      8450333,
+      8141083,
+      8424333,
+      8297167,
+      8227833,
+      8349208,
+      8362458,
+      8371333,
+      8318791,
+      7826917,
+      7929667,
+      8141833,
+      8422375,
+      8432167,
+      8281458,
+      7697667,
+      7627916,
+      8213666,
+      7507583,
+      7693209,
+      8529250,
+      8221292,
+      8208333,
+      8091292
+    ],
+    "render_background": [
+      6153375,
+      6246000,
+      6167958,
+      6124083
+    ]
+  },
+  "render_distributions": {
+    "render_cell_image": {
+      "count": 12,
+      "p50_ms": 17.8805415,
+      "p95_ms": 21.73129375,
+      "p99_ms": 21.90195875
+    },
+    "render_board_image": {
+      "count": 24,
+      "p50_ms": 8.2245625,
+      "p95_ms": 8.4476081,
+      "p99_ms": 8.51109909
+    },
+    "render_background": {
+      "count": 4,
+      "p50_ms": 6.1606665,
+      "p95_ms": 6.2342937,
+      "p99_ms": 6.24365874
+    }
+  },
+  "calibration_ns": 285224542,
+  "replay_wall_ns": [
+    4258143875,
+    4257542041,
+    4260187917,
+    4256187250,
+    4273032792
+  ],
+  "stage_distributions": {
+    "acquisition": {
+      "count": 15,
+      "p50_ms": 8.22675,
+      "p95_ms": 11.8380624,
+      "p99_ms": 11.846578880000001
+    },
+    "reconstruction": {
+      "count": 15,
+      "p50_ms": 189.237708,
+      "p95_ms": 219.30316639999998,
+      "p99_ms": 225.99890048
+    },
+    "measurement": {
+      "count": 10,
+      "p50_ms": 35.4865835,
+      "p95_ms": 40.67750365,
+      "p99_ms": 40.94303353
+    },
+    "decision": {
+      "count": 10,
+      "p50_ms": 0.119125,
+      "p95_ms": 0.13982119999999998,
+      "p99_ms": 0.14183144
+    },
+    "action": {
+      "count": 15,
+      "p50_ms": 0.027833,
+      "p95_ms": 0.07624639999999998,
+      "p99_ms": 0.09008287999999999
+    },
+    "trigger_to_action": {
+      "count": 15,
+      "p50_ms": 229.984625,
+      "p95_ms": 262.3002044,
+      "p99_ms": 269.62904088
+    }
+  },
+  "missing_stage_samples": {
+    "acquisition": 0,
+    "reconstruction": 0,
+    "measurement": 5,
+    "decision": 5,
+    "action": 0,
+    "trigger_to_action": 0
+  },
+  "throughput_cells_per_s": 0.7040569775475819,
+  "peak_process_rss_bytes": 203390976,
+  "worker_profile": [
+    {
+      "function": "__init__.py:197:reconstruct",
+      "calls": 3,
+      "self_s": 0.016259171,
+      "cumulative_s": 0.511084667
+    },
+    {
+      "function": "__init__.py:106:segment_silhouette",
+      "calls": 9,
+      "self_s": 0.238432836,
+      "cumulative_s": 0.300839124
+    },
+    {
+      "function": "__init__.py:166:_inside",
+      "calls": 72,
+      "self_s": 0.063110303,
+      "cumulative_s": 0.18165545900000002
+    },
+    {
+      "function": "__init__.py:146:project_points",
+      "calls": 72,
+      "self_s": 0.088626521,
+      "cumulative_s": 0.094591457
+    },
+    {
+      "function": "__init__.py:587:measure",
+      "calls": 2,
+      "self_s": 0.00022271600000000003,
+      "cumulative_s": 0.07409529200000001
+    },
+    {
+      "function": "__init__.py:642:_estimate",
+      "calls": 2,
+      "self_s": 0.0018345420000000002,
+      "cumulative_s": 0.07213166700000001
+    },
+    {
+      "function": "_util.py:650:inner",
+      "calls": 8,
+      "self_s": 6.0666000000000005e-05,
+      "cumulative_s": 0.032739415
+    },
+    {
+      "function": "least_squares.py:266:least_squares",
+      "calls": 8,
+      "self_s": 0.00019158800000000002,
+      "cumulative_s": 0.032672165
+    },
+    {
+      "function": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+      "calls": 3065,
+      "self_s": 0.031813536,
+      "cumulative_s": 0.031813536
+    },
+    {
+      "function": "trf.py:113:trf",
+      "calls": 8,
+      "self_s": 4.32e-05,
+      "cumulative_s": 0.029463081000000002
+    },
+    {
+      "function": "__init__.py:435:_ray_top",
+      "calls": 2,
+      "self_s": 6.8917e-05,
+      "cumulative_s": 0.028931291
+    },
+    {
+      "function": "__init__.py:451:dist",
+      "calls": 749,
+      "self_s": 0.000319717,
+      "cumulative_s": 0.028509306
+    },
+    {
+      "function": "~:0:<method 'pop' of 'list' objects>",
+      "calls": 622143,
+      "self_s": 0.028011284,
+      "cumulative_s": 0.028011284
+    },
+    {
+      "function": "~:0:<method 'append' of 'list' objects>",
+      "calls": 625120,
+      "self_s": 0.027999809,
+      "cumulative_s": 0.027999809
+    },
+    {
+      "function": "__init__.py:427:_line_circle_dist",
+      "calls": 749,
+      "self_s": 0.009498025,
+      "cumulative_s": 0.027991612000000003
+    },
+    {
+      "function": "__init__.py:313:_fit_circle",
+      "calls": 6,
+      "self_s": 2.0167000000000002e-05,
+      "cumulative_s": 0.022660417000000002
+    },
+    {
+      "function": "__init__.py:288:_fit_circle_scipy",
+      "calls": 6,
+      "self_s": 0.00022800600000000003,
+      "cumulative_s": 0.02264025
+    },
+    {
+      "function": "trf.py:415:trf_no_bounds",
+      "calls": 6,
+      "self_s": 0.001267908,
+      "cumulative_s": 0.01949746
+    },
+    {
+      "function": "~:0:<built-in method builtins.min>",
+      "calls": 61,
+      "self_s": 5.7785e-05,
+      "cumulative_s": 0.019166874
+    },
+    {
+      "function": "__init__.py:456:<genexpr>",
+      "calls": 512,
+      "self_s": 0.000139992,
+      "cumulative_s": 0.019109089000000003
+    },
+    {
+      "function": "~:0:<method 'all' of 'numpy.ndarray' objects>",
+      "calls": 379,
+      "self_s": 0.000104537,
+      "cumulative_s": 0.018973705
+    },
+    {
+      "function": "_methods.py:64:_all",
+      "calls": 435,
+      "self_s": 8.0807e-05,
+      "cumulative_s": 0.018892377000000002
+    },
+    {
+      "function": "numeric.py:1563:cross",
+      "calls": 876,
+      "self_s": 0.005421059000000001,
+      "cumulative_s": 0.016859694
+    },
+    {
+      "function": "_numdiff.py:288:approx_derivative",
+      "calls": 51,
+      "self_s": 0.0007301100000000001,
+      "cumulative_s": 0.011344627000000001
+    },
+    {
+      "function": "__init__.py:537:_refine_rays",
+      "calls": 2,
+      "self_s": 4.043e-06,
+      "cumulative_s": 0.011022959
+    }
+  ],
+  "records": [
+    {
+      "repeat": 1,
+      "cell_id": "cell-000001",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371559684259250,
+        "actioned_ns": 1371559912513166,
+        "decided_ns": 1371559912485333,
+        "measured_ns": 1371559912348583,
+        "reconstructed_ns": 1371559873496958,
+        "trigger_ns": 1371559682528541
+      }
+    },
+    {
+      "repeat": 1,
+      "cell_id": "cell-000002",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "SEGMENTATION_FAILED"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371561688190958,
+        "actioned_ns": 1371561699692750,
+        "decided_ns": 1371561699642625,
+        "measured_ns": null,
+        "reconstructed_ns": 1371561699630791,
+        "trigger_ns": 1371561682528541
+      }
+    },
+    {
+      "repeat": 1,
+      "cell_id": "cell-000003",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371563694064083,
+        "actioned_ns": 1371563939163416,
+        "decided_ns": 1371563939135291,
+        "measured_ns": 1371563939020708,
+        "reconstructed_ns": 1371563907213583,
+        "trigger_ns": 1371563682528541
+      }
+    },
+    {
+      "repeat": 2,
+      "cell_id": "cell-000001",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371563944855416,
+        "actioned_ns": 1371564172470791,
+        "decided_ns": 1371564172449125,
+        "measured_ns": 1371564172318500,
+        "reconstructed_ns": 1371564134463041,
+        "trigger_ns": 1371563943003500
+      }
+    },
+    {
+      "repeat": 2,
+      "cell_id": "cell-000002",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "SEGMENTATION_FAILED"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371565953402666,
+        "actioned_ns": 1371565965082583,
+        "decided_ns": 1371565965014708,
+        "measured_ns": null,
+        "reconstructed_ns": 1371565965004583,
+        "trigger_ns": 1371565943003500
+      }
+    },
+    {
+      "repeat": 2,
+      "cell_id": "cell-000003",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371567951230250,
+        "actioned_ns": 1371568198061041,
+        "decided_ns": 1371568198037291,
+        "measured_ns": 1371568197930625,
+        "reconstructed_ns": 1371568165492125,
+        "trigger_ns": 1371567943003500
+      }
+    },
+    {
+      "repeat": 3,
+      "cell_id": "cell-000001",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371568205015583,
+        "actioned_ns": 1371568436664583,
+        "decided_ns": 1371568436642958,
+        "measured_ns": 1371568436519291,
+        "reconstructed_ns": 1371568395509875,
+        "trigger_ns": 1371568202907833
+      }
+    },
+    {
+      "repeat": 3,
+      "cell_id": "cell-000002",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "SEGMENTATION_FAILED"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371570214439666,
+        "actioned_ns": 1371570226685333,
+        "decided_ns": 1371570226626250,
+        "measured_ns": null,
+        "reconstructed_ns": 1371570226616916,
+        "trigger_ns": 1371570202907833
+      }
+    },
+    {
+      "repeat": 3,
+      "cell_id": "cell-000003",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371572214756541,
+        "actioned_ns": 1371572461281875,
+        "decided_ns": 1371572461260416,
+        "measured_ns": 1371572461163708,
+        "reconstructed_ns": 1371572427071791,
+        "trigger_ns": 1371572202907833
+      }
+    },
+    {
+      "repeat": 4,
+      "cell_id": "cell-000001",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371572467653916,
+        "actioned_ns": 1371572696559500,
+        "decided_ns": 1371572696534000,
+        "measured_ns": 1371572696391666,
+        "reconstructed_ns": 1371572656119833,
+        "trigger_ns": 1371572465543875
+      }
+    },
+    {
+      "repeat": 4,
+      "cell_id": "cell-000002",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "SEGMENTATION_FAILED"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371574473961041,
+        "actioned_ns": 1371574485608458,
+        "decided_ns": 1371574485514916,
+        "measured_ns": null,
+        "reconstructed_ns": 1371574485500708,
+        "trigger_ns": 1371574465543875
+      }
+    },
+    {
+      "repeat": 4,
+      "cell_id": "cell-000003",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371576473198375,
+        "actioned_ns": 1371576720140250,
+        "decided_ns": 1371576720117375,
+        "measured_ns": 1371576720009000,
+        "reconstructed_ns": 1371576688914541,
+        "trigger_ns": 1371576465543875
+      }
+    },
+    {
+      "repeat": 5,
+      "cell_id": "cell-000001",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371576726107291,
+        "actioned_ns": 1371576951233875,
+        "decided_ns": 1371576951212958,
+        "measured_ns": 1371576951083625,
+        "reconstructed_ns": 1371576914202375,
+        "trigger_ns": 1371576724026416
+      }
+    },
+    {
+      "repeat": 5,
+      "cell_id": "cell-000002",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "SEGMENTATION_FAILED"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371578734073416,
+        "actioned_ns": 1371578745364000,
+        "decided_ns": 1371578745295166,
+        "measured_ns": null,
+        "reconstructed_ns": 1371578745287958,
+        "trigger_ns": 1371578724026416
+      }
+    },
+    {
+      "repeat": 5,
+      "cell_id": "cell-000003",
+      "decision": "inconclusive",
+      "reason_codes": [
+        "UNCERTAIN"
+      ],
+      "timing_ns": {
+        "acquired_ns": 1371580735859916,
+        "actioned_ns": 1371580995487666,
+        "decided_ns": 1371580995457583,
+        "measured_ns": 1371580995348625,
+        "reconstructed_ns": 1371580963532750,
+        "trigger_ns": 1371580724026416
+      }
+    }
+  ]
+}

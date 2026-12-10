@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "python": "3.14.4 (v3.14.4:23116f998f6, Apr  7 2026, 09:45:22) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "scipy": "1.18.1",
+    "sqlite": "3.50.4",
+    "cpu_model": null,
+    "physical_memory_bytes": null,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "logical_cpus": 10,
+    "git_revision": "461333ca4d5172c4748400cae6d9704287abdb12",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null
+    },
+    "opencv_threads": 10
+  },
+  "seed": 7,
+  "points": 576000,
+  "views": 4,
+  "image_size_px": [
+    320,
+    240
+  ],
+  "voxel_size_mm": 1.0,
+  "occupied": 154284,
+  "native_available": true,
+  "raw_ns": {
+    "python": [
+      118049833,
+      119345709,
+      116442583,
+      113909875,
+      112073250,
+      117396041,
+      116926792,
+      117332750,
+      116679375,
+      115357291,
+      115486000,
+      114848458,
+      115169291,
+      114527209,
+      114161583,
+      114125958,
+      114707083,
+      118189000,
+      116048292,
+      115435833,
+      116229209,
+      114666542,
+      115652625,
+      115415542,
+      113639250,
+      115855125,
+      114662125,
+      116504959,
+      114368958,
+      117215584
+    ],
+    "native": [
+      3595875,
+      3592417,
+      3547833,
+      3507500,
+      3606833,
+      3514417,
+      3536791,
+      3539541,
+      3557750,
+      3535417,
+      3614583,
+      3598917,
+      3594583,
+      3576500,
+      3617333,
+      3588750,
+      3638209,
+      3607542,
+      3596083,
+      3586125,
+      3810625,
+      3502084,
+      3525292,
+      3528542,
+      3636667,
+      3553334,
+      3595958,
+      3626375,
+      3657709,
+      3600292
+    ]
+  },
+  "latency": {
+    "python": {
+      "count": 30,
+      "p50_ms": 115.4609165,
+      "p95_ms": 118.12637484999999,
+      "p99_ms": 119.01026339
+    },
+    "native": {
+      "count": 30,
+      "p50_ms": 3.5935,
+      "p95_ms": 3.648934,
+      "p99_ms": 3.7662793600000004
+    }
+  },
+  "points_per_s": {
+    "python": 4979221.367775253,
+    "native": 160609905.70702112
+  },
+  "peak_process_rss_bytes": 238419968,
+  "build_metadata": {
+    "command": [
+      "clang++",
+      "-std=c++11",
+      "-O3",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-shared",
+      "-fPIC",
+      "-I<python-include>",
+      "-I<numpy-include>",
+      "<build-tmp>/carve.cpp",
+      "-o",
+      "native/build/celltwin_native.cpython-314-darwin.so",
+      "-undefined",
+      "dynamic_lookup"
+    ],
+    "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.3.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "python": "3.14.4 (v3.14.4:23116f998f6, Apr  7 2026, 09:45:22) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "numpy": "2.5.5"
+  },
+  "missing": []
+}
