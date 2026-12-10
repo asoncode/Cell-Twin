@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "celltwin/v1/inspection_result.schema.json",
+  "title": "CellTwin v1 inspection result",
+  "type": "object",
+  "required": ["schema_version", "run_id", "result_id", "trigger_id", "cell_id", "decision", "reason_codes", "criteria", "min_coverage", "measurement", "inputs", "timing_ns", "deadline_ns", "software"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "result_id": {"$ref": "common.schema.json#/$defs/id"},
+    "trigger_id": {"$ref": "common.schema.json#/$defs/id"},
+    "cell_id": {"$ref": "common.schema.json#/$defs/id"},
+    "decision": {"$ref": "common.schema.json#/$defs/decision"},
+    "reason_codes": {"$ref": "common.schema.json#/$defs/reason_codes"},
+    "criteria": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["nominal", "tolerance"],
+        "properties": {"nominal": {"type": "number"}, "tolerance": {"type": "number", "exclusiveMinimum": 0}}
+      }
+    },
+    "min_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+    "measurement": {"type": ["object", "null"]},
+    "inputs": {
+      "type": "object",
+      "required": ["image_refs", "calibration_ref"],
+      "properties": {
+        "image_refs": {"type": "object", "additionalProperties": {"type": "string"}},
+        "calibration_ref": {"type": ["string", "null"]}
+      }
+    },
+    "timing_ns": {
+      "type": "object",
+      "required": ["trigger_ns", "acquired_ns", "reconstructed_ns", "measured_ns", "decided_ns", "actioned_ns"],
+      "properties": {
+        "trigger_ns": {"type": "integer"},
+        "acquired_ns": {"type": ["integer", "null"]},
+        "reconstructed_ns": {"type": ["integer", "null"]},
+        "measured_ns": {"type": ["integer", "null"]},
+        "decided_ns": {"type": "integer"},
+        "actioned_ns": {"type": ["integer", "null"]}
+      }
+    },
+    "deadline_ns": {"type": "integer"},
+    "software": {
+      "type": "object",
+      "required": ["celltwin_version", "native_used"],
+      "properties": {
+        "celltwin_version": {"type": "string"},
+        "git_commit": {"type": ["string", "null"]},
+        "native_used": {"type": "boolean"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision": {"const": "inconclusive"}}},
+      "then": {"properties": {"reason_codes": {"minItems": 1}}}
+    }
+  ]
+}

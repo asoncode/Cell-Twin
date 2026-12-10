@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "celltwin/v1/common.schema.json",
+  "title": "CellTwin v1 shared definitions",
+  "$defs": {
+    "schema_version": {"type": "string", "pattern": "^1\\.[0-9]+$"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "camera_id": {"type": "string", "pattern": "^cam[0-9]+$"},
+    "ns": {"type": "integer"},
+    "mm": {"type": "number"},
+    "utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"},
+    "relpath": {"type": "string", "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))(?!.*(^|/)truth(/|$)).+$"},
+    "reason_codes": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z_]*$"}, "uniqueItems": true},
+    "decision": {"enum": ["pass", "fail", "inconclusive"]},
+    "action": {"enum": ["continue", "reject", "hold"]},
+    "rotation": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+    },
+    "transform": {
+      "type": "object",
+      "required": ["R", "t_mm"],
+      "properties": {
+        "R": {"$ref": "#/$defs/rotation"},
+        "t_mm": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}

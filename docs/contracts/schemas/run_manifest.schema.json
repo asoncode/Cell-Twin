@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "celltwin/v1/run_manifest.schema.json",
+  "title": "CellTwin v1 public run manifest (public/manifest.json)",
+  "type": "object",
+  "required": ["schema_version", "run_id", "seed", "units", "nominal", "cameras", "board", "calibration_captures", "backgrounds", "cells"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "seed": {"type": "integer"},
+    "created_utc": {"$ref": "common.schema.json#/$defs/utc"},
+    "generator": {"type": "object", "required": ["name", "version"]},
+    "units": {
+      "type": "object",
+      "required": ["length", "time"],
+      "properties": {"length": {"const": "mm"}, "time": {"const": "ns"}}
+    },
+    "nominal": {
+      "type": "object",
+      "required": ["diameter_mm", "height_mm"],
+      "properties": {"diameter_mm": {"type": "number", "exclusiveMinimum": 0}, "height_mm": {"type": "number", "exclusiveMinimum": 0}}
+    },
+    "cameras": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["camera_id", "image_size_px"],
+        "properties": {
+          "camera_id": {"$ref": "common.schema.json#/$defs/camera_id"},
+          "image_size_px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "required": ["type", "inner_corners", "square_size_mm"],
+      "properties": {
+        "type": {"const": "checkerboard"},
+        "inner_corners": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 2}},
+        "square_size_mm": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "calibration_captures": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["capture_id", "images"],
+        "properties": {
+          "capture_id": {"$ref": "common.schema.json#/$defs/id"},
+          "images": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/relpath"}},
+          "T_world_from_board": {"$ref": "common.schema.json#/$defs/transform"}
+        }
+      }
+    },
+    "backgrounds": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/relpath"}},
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cell_id", "t_offset_ns", "frames"],
+        "properties": {
+          "cell_id": {"$ref": "common.schema.json#/$defs/id"},
+          "t_offset_ns": {"type": "integer", "minimum": 0},
+          "frames": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["path", "exposure_offset_ns"],
+              "properties": {
+                "path": {"$ref": "common.schema.json#/$defs/relpath"},
+                "exposure_offset_ns": {"type": "integer"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

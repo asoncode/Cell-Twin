@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "celltwin/v1/controller_messages.schema.json",
+  "title": "CellTwin v1 trigger and controller action messages",
+  "$defs": {
+    "trigger": {
+      "type": "object",
+      "required": ["schema_version", "run_id", "trigger_id", "cell_id", "trigger_ns", "deadline_ns"],
+      "properties": {
+        "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+        "run_id": {"$ref": "common.schema.json#/$defs/id"},
+        "trigger_id": {"$ref": "common.schema.json#/$defs/id"},
+        "cell_id": {"$ref": "common.schema.json#/$defs/id"},
+        "trigger_ns": {"type": "integer"},
+        "deadline_ns": {"type": "integer"}
+      }
+    },
+    "controller_action": {
+      "type": "object",
+      "required": ["schema_version", "run_id", "trigger_id", "cell_id", "result_id", "action", "on_time", "reason_codes", "actioned_ns", "deadline_ns"],
+      "properties": {
+        "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+        "run_id": {"$ref": "common.schema.json#/$defs/id"},
+        "trigger_id": {"$ref": "common.schema.json#/$defs/id"},
+        "cell_id": {"$ref": "common.schema.json#/$defs/id"},
+        "result_id": {"oneOf": [{"$ref": "common.schema.json#/$defs/id"}, {"type": "null"}]},
+        "action": {"$ref": "common.schema.json#/$defs/action"},
+        "on_time": {"type": "boolean"},
+        "reason_codes": {"$ref": "common.schema.json#/$defs/reason_codes"},
+        "actioned_ns": {"type": "integer"},
+        "deadline_ns": {"type": "integer"}
+      },
+      "allOf": [
+        {"if": {"properties": {"on_time": {"const": false}}}, "then": {"properties": {"action": {"const": "hold"}}}},
+        {"if": {"properties": {"result_id": {"type": "null"}}}, "then": {"properties": {"action": {"const": "hold"}}}}
+      ]
+    }
+  }
+}
