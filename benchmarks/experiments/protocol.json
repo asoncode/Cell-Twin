@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "development_seeds": [7, 19],
+  "validation_seeds": [31],
+  "held_out_seeds": [101, 202],
+  "light_scales": [0.7, 1.0, 1.3],
+  "image_size_px": [320, 240],
+  "arms": {"reference": 1.0, "coarse_voxels": 2.0, "missing_view": 1.0},
+  "quantities_mm": ["diameter_mm", "height_mm", "ovality_mm"],
+  "pose_translation_boundary_mm": 0.3,
+  "fixed_before_execution": true
+}
