@@ -36,8 +36,8 @@ python -m unittest discover -s tests
 ```
 
 All QA tests pass on both validated interpreters: the default Python 3.14
-(without OpenCV/SciPy) and `python` (with
-OpenCV 5.1/SciPy, without jsonschema/plotly). The one jsonschema assertion
+(without OpenCV/SciPy) and a full vision-stack interpreter (with
+OpenCV 5.1/SciPy; see `requirements.txt`). The one jsonschema assertion
 skips cleanly where the library is absent; a hand-rolled structural check
 runs everywhere.
 

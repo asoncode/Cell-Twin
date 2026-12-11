@@ -18,6 +18,7 @@ class PipelineConfig:
     max_reprojection_rms_px: float = 1.0
     voxel_size_mm: float = 0.5
     use_native: bool = False
+    estimator: str = 'v1'
     criteria: dict[str, Criterion] = field(default_factory=lambda: {
         'diameter_mm': Criterion(46., .15), 'height_mm': Criterion(80., .15)})
     _source_json: str | None = field(default=None, init=False, repr=False, compare=False)
@@ -33,6 +34,8 @@ class PipelineConfig:
                 raise ValueError(f'invalid {name}')
         if self.min_coverage > 1 or type(self.use_native) is not bool:
             raise ValueError('invalid coverage or native option')
+        if self.estimator not in ('v1', 'v2'):
+            raise ValueError("estimator must be 'v1' or 'v2'")
         if not isinstance(self.criteria, dict) or not self.criteria:
             raise ValueError('criteria required')
         for key, criterion in self.criteria.items():
@@ -44,6 +47,10 @@ class PipelineConfig:
         self.reconstruction_config()
 
     def reconstruction_config(self) -> ReconstructionConfig:
+        if self.estimator == 'v2':
+            from vision.reconstruction_v2 import ReconstructionV2Config
+            return ReconstructionV2Config(voxel_size_mm=self.voxel_size_mm,
+                min_views=self.min_views, sync_tolerance_ns=self.sync_tolerance_ns)
         return ReconstructionConfig(voxel_size_mm=self.voxel_size_mm,
             min_views=self.min_views, sync_tolerance_ns=self.sync_tolerance_ns)
 

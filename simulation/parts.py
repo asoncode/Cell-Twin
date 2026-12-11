@@ -170,15 +170,37 @@ def default_kind_order(seed: int) -> tuple[str, ...]:
     return tuple(rng.permutation(_DEFAULT_KINDS).tolist())
 
 
+# Extended kinds for protocol 2.0 (borderline + near-nominal magnitudes).
+# Additive: the six default kinds and their magnitudes are unchanged, and
+# default plans still shuffle exactly those six.
+_EXTENDED_KINDS = _DEFAULT_KINDS + (
+    "diameter_borderline",
+    "height_borderline",
+    "ovality_borderline",
+    "diameter_small",
+    "height_small",
+)
+
+
 def _spec_for_kind(kind: str, rng: np.random.Generator) -> PartSpec:
     if kind == "nominal":
         return PartSpec()
     if kind == "diameter":
         return PartSpec(diameter_mm=NOMINAL_DIAMETER_MM + 0.30)
+    if kind == "diameter_borderline":
+        return PartSpec(diameter_mm=NOMINAL_DIAMETER_MM + 0.10)
+    if kind == "diameter_small":
+        return PartSpec(diameter_mm=NOMINAL_DIAMETER_MM + 0.05)
     if kind == "height":
         return PartSpec(height_mm=NOMINAL_HEIGHT_MM - 0.25)
+    if kind == "height_borderline":
+        return PartSpec(height_mm=NOMINAL_HEIGHT_MM - 0.10)
+    if kind == "height_small":
+        return PartSpec(height_mm=NOMINAL_HEIGHT_MM - 0.05)
     if kind == "ovality":
         return PartSpec(ovality_mm=0.20)
+    if kind == "ovality_borderline":
+        return PartSpec(ovality_mm=0.10)
     if kind == "bulge":
         return PartSpec(bulge=Bulge(amp_mm=0.35, z0_mm=45.0, width_mm=12.0))
     if kind == "dent":
@@ -208,7 +230,7 @@ def plan_cells(seed: int, kinds: Sequence[str] | None = None) -> list[CellPlan]:
     """
     kinds = tuple(kinds) if kinds is not None else default_kind_order(seed)
     for kind in kinds:
-        if kind not in _DEFAULT_KINDS:
+        if kind not in _EXTENDED_KINDS:
             raise ValueError(f"unknown defect kind: {kind!r}")
     rng = np.random.default_rng(seed)
     plans = []

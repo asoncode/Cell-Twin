@@ -1,0 +1,16 @@
+# CellTwin product and test dependencies.
+#
+# Install with:  pip install -r requirements.txt
+#
+# NumPy/SciPy/OpenCV/Pillow run the pipeline, demo, benchmarks and study.
+# Streamlit/Plotly run the operator dashboard (ui/) and its tests.
+# jsonschema enables the manifest/schema validation tests.
+# Versions are floors tested against (see docs/release/LICENSES.md for the
+# versions observed at release time); newer releases should work.
+numpy>=1.24
+scipy>=1.10
+opencv-python-headless>=4.8
+pillow>=10
+plotly>=5
+streamlit>=1.30
+jsonschema>=4

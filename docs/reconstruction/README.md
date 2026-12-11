@@ -110,9 +110,7 @@ that valid outlines require textured surfaces.
 ## Reproduce and measured synthetic checks
 
 ```sh
-python3 -m unittest discover -s tests -p 'test_reconstruction.py' -v
 python -m unittest discover -s tests -p 'test_reconstruction.py' -v
-python3 -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ```
 

@@ -27,7 +27,7 @@ flags are used; Windows/MSVC building is unvalidated. Build failure is optional:
 run the same tests and leaf benchmark without `PYTHONPATH` to test the reference
 and report missing native measurements. Three native tests skip cleanly.
 Compiler-free inference and the reference tests require no build step.
-Do not include compiled objects in handoffs. Builds are specific to the active
+Do not commit compiled objects. Builds are specific to the active
 Python/NumPy ABI; rebuild for another interpreter.
 
 ## Numerical contract

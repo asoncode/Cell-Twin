@@ -11,8 +11,9 @@ timestamps are integer **ns** on one injected clock.
 
 Use Python 3.10+ with NumPy, SciPy and OpenCV-Python (headless is sufficient).
 Pillow is an alternative PNG codec, but calibration estimation requires OpenCV.
-The existing local `python` was used for validation;
-substitute your own interpreter with those dependencies installed.
+Validation used an interpreter with those dependencies installed
+(`pip install -r requirements.txt`); substitute your own equivalent
+interpreter.
 
 ```sh
 python -m celltwin.pipeline.run --demo --data-root artifacts/runs/platform-demo --config docs/platform/demo.json

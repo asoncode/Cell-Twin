@@ -55,6 +55,7 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "image_size_px": [320, 240],
     "focal_px": None,  # None -> 2.2 * width (rig.build_rig default)
     "n_calibration_captures": 6,
+    "calibration_style": "v1",
     "kinds": None,  # None -> all 6 kinds in seeded-shuffled order; or explicit positional list
     "cell_spacing_ns": 500_000_000,
     "include_faults": False,
@@ -85,6 +86,8 @@ def validate_config(config: dict[str, Any] | None) -> dict[str, Any]:
     ncap = merged["n_calibration_captures"]
     if not isinstance(ncap, int) or not 1 <= ncap <= 1 + len(CAPTURE_POSES):
         raise ValueError(f"bad n_calibration_captures (1..{1 + len(CAPTURE_POSES)}): {ncap!r}")
+    if merged["calibration_style"] not in ("v1", "v2"):
+        raise ValueError("bad calibration_style ('v1' or 'v2')")
     kinds = merged["kinds"]
     if kinds is not None:
         if not isinstance(kinds, list) or not kinds or any(not isinstance(k, str) for k in kinds):
@@ -156,7 +159,8 @@ def generate_run(seed: int, out_dir: str | Path, config: dict[str, Any] | None =
     # --- calibration captures; exactly one carries T_world_from_board ---
     t0 = time.perf_counter()
     calibration_captures: list[dict[str, Any]] = []
-    for i, (R_wb, t_wb) in enumerate(capture_poses(cfg["n_calibration_captures"])):
+    for i, (R_wb, t_wb) in enumerate(capture_poses(cfg["n_calibration_captures"],
+                                                     cfg["calibration_style"])):
         capture_id = f"cap-{i + 1:06d}"
         images: dict[str, str] = {}
         for cam in rig:

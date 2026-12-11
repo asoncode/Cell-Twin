@@ -6,13 +6,14 @@ All dimensions are millimeters; all station timestamps are integer nanoseconds.
 
 ## 1. Prerequisites
 
-- Python 3.10+ (3.11+ recommended) with NumPy, SciPy, OpenCV-Python,
-  and Pillow. All four are required: scene generation writes PNGs via
-  Pillow, and calibration estimation plus image loading need OpenCV
-  (the headless wheel is sufficient).
+- Python 3.10+ (3.11+ recommended) with the packages in
+  [`requirements.txt`](../../requirements.txt). NumPy, SciPy, OpenCV-Python,
+  and Pillow are required: scene generation writes PNGs via Pillow, and
+  calibration estimation plus image loading need OpenCV (the headless
+  wheel is sufficient).
 
 ```sh
-pip install numpy scipy opencv-python-headless pillow
+pip install -r requirements.txt
 ```
 
 Check your interpreter before running:
@@ -62,10 +63,10 @@ The equivalent direct commands (what the script wraps) are documented in
 
 ## 3. Operator dashboard (optional)
 
-The dashboard needs Streamlit and Plotly in addition to the demo stack:
+The dashboard needs Streamlit and Plotly in addition to the demo stack
+(both are in [`requirements.txt`](../../requirements.txt)):
 
 ```sh
-pip install streamlit plotly
 python scripts/demo/run_demo.py --data-root artifacts/runs/ui-demo
 streamlit run ui/app.py
 ```
@@ -126,15 +127,16 @@ is a required separate gate. The demo wrapper has its own small gate test:
 python scripts/demo/test_demo_gate.py -v   # 3 tests: Pillow required, missing-Pillow fails
 ```
 
-At release time no single host interpreter has
-both the vision and UI stacks, so results are per interpreter (full log:
-[evidence](../release/EVIDENCE.md)): system `python3` ran 445 tests with
-421 passed and 24 skipped (19 need OpenCV, 2 need SciPy, 3 need the unbuilt
-optional extension); vision-stack `cvvenv` ran 397 with 390 passed, 6
-skipped, and 1 pre-existing environmental loader error (`test_ui` needs
-Plotly). The experiment gate reports 5/5 on an OpenCV-enabled interpreter
-(4 passed plus 1 explicit skip without OpenCV). Skips are explicit
-missing-dependency markers, never silent passes.
+On a full-stack interpreter (`pip install -r requirements.txt`) the public
+suite runs 371 tests with 367 passed and 4 skipped (3 need the unbuilt
+optional native extension, 1 needs OpenCV absent), 0 failures. The
+experiment gate reports 5/5 (4 passed plus 1 explicit skip without
+OpenCV) and the demo gate 3/3. Skips are explicit
+missing-dependency markers, never silent passes; without Plotly, the 16
+plotly-gated UI checks skip instead of erroring. Interpreters without
+SciPy cannot run the pipeline-dependent suites (SciPy is required, not
+optional). Earlier split-interpreter runs are logged in
+[evidence](../release/EVIDENCE.md).
 
 ## 7. What is not demonstrated
 

@@ -1,6 +1,6 @@
 # Architecture decision record (v1.0)
 
-These are conservative defaults chosen under the delegated authority in AGENTS.md. Each one
+These are conservative defaults chosen during the build. Each one
 can be changed by a versioned contract revision.
 
 | # | Decision | Rationale | Alternatives not chosen |
@@ -23,10 +23,10 @@ can be changed by a versioned contract revision.
 | D16 | Native leaf candidate: voxel-to-silhouette projection or cylinder residuals, chosen after profiling, opt-in only | A stateless numeric hot loop with an easy Python reference and parity tests | Native reconstruction or metrology modules |
 | D17 | Defaults: budget 1 s, sync tolerance 1 ms, queue 8, min views 3, min coverage 0.8, voxel 0.5 mm, RMS limit 1 px | Illustrative and configurable. None is a measured or validated requirement | — |
 
-## Notes for the orchestrator
+## Implementation notes
 
-- Choosing D11 avoids a manifest change. If the owner prefers a central types module, add
-  `celltwin/contracts.py` to a future task's paths. Producers would then re-export from it,
+- Choosing D11 avoids a manifest change. If a central types module is preferred, add
+  `celltwin/contracts.py`. Producers would then re-export from it,
   and no consumer would need to change.
 - A 0.5 mm voxel cannot resolve ±0.15 mm on its own. Metrology must fit continuous geometry
   (for example sub-pixel silhouette edges back-projected to tangent lines or planes, or a

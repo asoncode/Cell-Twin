@@ -68,7 +68,7 @@ class EvaluatorTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             study.evaluate([bad], self.root)
 
-    @unittest.skipUnless(HAVE_CV2, 'live ordering requires OpenCV; run python')
+    @unittest.skipUnless(HAVE_CV2, 'live ordering requires OpenCV (pip install -r requirements.txt)')
     def test_live_opencv_ordering_and_missing_view(self):
         events = []
         infer = study.infer_run

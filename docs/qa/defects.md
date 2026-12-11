@@ -65,14 +65,18 @@ contains them (calibration failures fail fast at startup), so
 `test_reason_code_vocabulary` passes; the contract table should still
 adopt or explicitly exclude them.
 
-## QA-005: no single interpreter runs the whole suite (info, open, owner: release)
+## QA-005: no single interpreter runs the whole suite (info, resolved at release, owner: release)
+
+At QA time no single interpreter carried every stack:
 
 - Default Python 3.14: 380 pre-existing tests pass, 21 skip (no
   OpenCV/SciPy: calibration estimation and real-vision integration).
-- `python`: calibration/vision tests run, but
-  `tests/test_ui.py` fails to import (no plotly) and jsonschema checks
-  skip.
+- Full vision-stack interpreter: calibration/vision tests run, but
+  `tests/test_ui.py` failed to import (no plotly) and jsonschema checks
+  skipped.
 
-QA adds 57 tests that pass on both (1 jsonschema-gated skip on cvvenv).
-A release gate should either provision one interpreter with all
-dependencies or document the split-interpreter gate explicitly.
+QA adds 57 tests that pass on both (1 jsonschema-gated skip on the
+vision-stack interpreter). Resolved for the public release:
+`requirements.txt` provisions one interpreter with all dependencies
+(including Plotly), CI installs it, and `tests/test_ui.py` now skips its
+plotly-gated checks instead of failing to import when Plotly is absent.

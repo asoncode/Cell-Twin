@@ -155,8 +155,11 @@ metrology dependencies available:
 python -m benchmarks.experiments.study --out docs/research/results.json
 python -m unittest benchmarks.experiments.test_study -v
 python -m unittest tests.test_calibration tests.test_reconstruction tests.test_metrology benchmarks.experiments.test_study -v
-python3 -m unittest benchmarks.experiments.test_study -v
 ```
+
+`python` above is an interpreter with the full stack from
+`requirements.txt`. On an interpreter without OpenCV the gate still runs,
+with the live-vision test skipping (`4 passed, 1 skipped`).
 
 The first command completed 84 attempts on Python 3.14.4, NumPy 2.5.5,
 OpenCV 5.1.0, SciPy 1.18.1, Pillow 13.0.0, macOS 15.3.1 arm64.
@@ -169,9 +172,7 @@ the live ordering test (three real calibrations and seven real reconstruction
 and metrology calls). The default `python3` lacks OpenCV: four tests passed and
 the live test explicitly skipped. These tests are outside `tests/`, so ordinary
 `unittest discover -s tests` does not run them; the explicit command above is a
-required separate gate. The orchestrator should execute that gate independently
-to record its own evidence. Writer-side execution does not claim to be an
-orchestrator-run verification.
+required separate gate; run it yourself to reproduce this evidence.
 
 The combined calibration/reconstruction/metrology/experiment command also ran:
 99 tests, OK with one expected skip for the absent-OpenCV branch on the

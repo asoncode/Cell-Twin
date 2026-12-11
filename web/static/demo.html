@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellTwin — virtual inspection station demo</title>
+<link rel="stylesheet" href="/static/common.css">
+<link rel="stylesheet" href="/static/demo.css">
+</head>
+<body class="console">
+<header class="nav">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#2546f0" stroke-width="2.4"/><circle cx="12" cy="12" r="3.6" fill="#2546f0"/></svg>
+    CellTwin
+  </a>
+  <div class="exptabs" role="tablist" aria-label="Demo views">
+    <button class="exptab active" data-exp="sim" role="tab">Workcell</button>
+    <button class="exptab" data-exp="inspect" role="tab">Inspect a cell</button>
+    <button class="exptab" data-exp="diag" role="tab">Diagnostics</button>
+  </div>
+  <nav class="navlinks"><a href="/demo" class="active">Demo</a><a href="/research">Research</a></nav>
+</header>
+
+<!-- ============ WORKCELL (3D replay) ============ -->
+<section class="exppane active" id="exp-sim">
+  <div id="simWrap">
+    <canvas id="simCanvas"></canvas>
+    <div id="simLabels"></div>
+
+    <div class="sim-top-left">
+      <span id="simMode" class="modebadge replay">Replay</span>
+      <label class="selectwrap" title="Recorded production run">
+        <span class="sr">Run</span>
+        <select id="simRun"></select>
+      </label>
+      <button class="btn small primary server-only" id="simNewRun">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        New inspection
+      </button>
+      <a class="btn small ghost static-only" href="https://github.com/asoncode/Cell-Twin#run-the-live-demo-locally"
+         title="This page replays recorded runs; new inspections need the local Python backend">Run your own locally</a>
+    </div>
+    <div class="sim-top-right">
+      <div class="seg" id="simViews" role="group" aria-label="Camera viewpoint">
+        <button data-view="orbit" class="active" title="Overview of the whole workcell">Overview</button><button data-view="track" title="Follow the selected cell">Follow</button><button data-view="cam0" title="Look along camera 0">Cam 0</button><button data-view="cam1" title="Look along camera 1">1</button><button data-view="cam2" title="Look along camera 2">2</button><button data-view="cam3" title="Look along camera 3">3</button>
+      </div>
+    </div>
+
+    <aside class="sim-panel" id="simRight">
+      <div class="sp-pick"><span>Cell</span></div>
+      <div id="simCellCard"><div class="empty">Click a cell on the conveyor to see its measurements.</div></div>
+      <div class="sp-section">
+        <h4>Captured views</h4>
+        <div id="simThumbs" class="thumbs"><div class="empty">Images appear when the cell reaches the cameras.</div></div>
+      </div>
+      <div class="sp-section grow">
+        <h4>Station log</h4>
+        <ol id="simFeed" class="feed"></ol>
+      </div>
+    </aside>
+
+    <div class="sim-hint" id="simHint">Drag to orbit &middot; shift-drag to pan &middot; scroll to zoom &middot; click a cell to select it</div>
+
+    <div class="sim-dock">
+      <div class="sim-now" id="simNow" aria-live="polite">Press play to run the line.</div>
+      <div class="transport">
+        <button class="iconbtn play" id="simStart" title="Play" aria-label="Play">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>
+        </button>
+        <button class="iconbtn play" id="simPause" title="Pause" aria-label="Pause">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.8" height="10" rx="0.8" fill="currentColor"/><rect x="9.2" y="3" width="2.8" height="10" rx="0.8" fill="currentColor"/></svg>
+        </button>
+        <button class="iconbtn" id="simPrev" title="Previous event" aria-label="Previous event">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="iconbtn" id="simNext" title="Next event" aria-label="Next event">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="iconbtn" id="simRestart" title="Restart from the beginning" aria-label="Restart">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3.2 2.8v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="timeline-wrap">
+          <div class="ticks" id="simTicks"></div>
+          <input id="simSeek" type="range" min="0" max="1000" value="0" aria-label="Replay timeline">
+        </div>
+        <span class="simclock mono" id="simClock">0.0 s</span>
+        <select id="simSpeed" title="Playback speed" aria-label="Playback speed">
+          <option value="0.25">0.25&times;</option><option value="0.5">0.5&times;</option>
+          <option value="1" selected>1&times;</option><option value="2">2&times;</option><option value="4">4&times;</option>
+        </select>
+        <select id="simStage" title="Jump to an event" aria-label="Jump to an event"></select>
+      </div>
+      <div class="legend-row">
+        <span><i class="k pass"></i>pass</span><span><i class="k fail"></i>fail</span><span><i class="k hold"></i>hold</span><span><i class="k ev"></i>station event</span>
+        <span class="simnote"><span class="static-only">Prerecorded simulation replay; the Python backend is not running on this page.</span> Replay of recorded timestamps. Belt motion between events is interpolated; decisions, measurements and PLC actions are the recorded values.</span>
+      </div>
+    </div>
+
+    <div class="sim-live" id="simLive" hidden>
+      <span class="pulse"></span><strong>Running</strong> <span id="simLiveText">backend running&hellip;</span>
+    </div>
+  </div>
+
+  <div class="modal" id="runModal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="runModalTitle">
+      <h3 id="runModalTitle">New inspection run</h3>
+      <p>Runs the real Python pipeline on a fresh synthetic scene, then replays it here. Takes about a minute.</p>
+      <fieldset>
+        <legend>Cells on the line <span>in order, up to 6</span></legend>
+        <div id="optKinds" class="kinds"></div>
+      </fieldset>
+      <div class="fields">
+        <label>Scene seed <input id="optSeed" type="number" value="7" min="1" max="999999"></label>
+        <label>Estimators
+          <select id="optEstimator"><option value="v2" selected>v2 &mdash; 640 px</option><option value="v1">v1 baseline &mdash; 320 px</option></select>
+        </label>
+        <label>Voxel size
+          <select id="optVoxel"><option value="0.5">0.5 mm</option><option value="1.0" selected>1.0 mm</option><option value="2.0">2.0 mm</option></select>
+        </label>
+        <label>Material
+          <select id="optMaterial"><option value="standard" selected>Standard</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+      </div>
+      <div class="empty" id="optErr"></div>
+      <div class="rowbtns">
+        <button class="btn ghost" id="optCancel">Cancel</button>
+        <button class="btn primary" id="optGo">Run inspection</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSPECT A CELL ============ -->
+<section class="exppane" id="exp-inspect">
+  <div class="insp-head">
+    <div class="insp-pickers">
+      <label class="selectwrap"><span>Run</span><select id="inRun"></select></label>
+      <label class="selectwrap"><span>Cell</span><select id="inCell"></select></label>
+    </div>
+    <div class="stages" id="inStages" role="group" aria-label="Inspection stages"></div>
+  </div>
+  <div class="insp-grid">
+    <div class="panel insp-main">
+      <div class="panehead"><h3 id="inTitle">Cell</h3>
+        <div class="seg" id="inModeSeg"><button data-mode="rgb" class="active">Image</button><button data-mode="mask">Mask</button><button data-mode="overlay">Overlay</button></div>
+      </div>
+      <div class="camgrid" id="inCamGrid"></div>
+      <div class="caption" id="inCamCap"></div>
+    </div>
+    <div class="panel insp-geo">
+      <div class="panehead"><h3 id="inGeoTitle">Reconstruction</h3>
+        <div class="viewctl"><label class="switch"><input type="checkbox" id="inDims" checked><span></span>Dimensions</label>
+        <label class="switch"><input type="checkbox" id="inUnc" checked><span></span>Uncertainty</label></div>
+      </div>
+      <canvas id="inGl" width="640" height="440"></canvas>
+      <div class="caption" id="inGeoCap"></div>
+    </div>
+    <div class="panel insp-side">
+      <h3>Decision</h3>
+      <div id="inDecision"></div>
+      <h3 class="gap">Measurements <span class="hdim">mm</span></h3>
+      <div id="inMeasure"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIAGNOSTICS ============ -->
+<section class="exppane" id="exp-diag">
+  <div class="statusstrip">
+    <span class="dot" id="liveDot"></span>
+    <span id="runMeta">No run selected.</span>
+    <span class="counts" id="decisionCounts"></span>
+    <span class="spacer"></span>
+    <button class="btn small server-only" id="runDemoBtn">Run demonstration</button>
+    <span class="static-only" style="color:var(--muted);font-size:13px">Prerecorded runs. New runs need the local Python server.</span>
+  </div>
+  <div class="jobbar" id="jobBar" hidden>
+    <span id="jobText">Starting demo run&hellip;</span>
+    <span class="spacer"></span>
+    <button class="btn small ghost" id="jobDismiss">Dismiss</button>
+  </div>
+  <div class="layout">
+    <aside class="col-left">
+      <section class="panel"><h3>Production runs</h3><div id="runList" class="runlist"></div></section>
+      <section class="panel"><h3>Cells <span class="hdim" id="cellCount"></span></h3>
+        <input id="cellFilter" class="filter" type="search" placeholder="Filter cells, decisions, reasons&hellip;" autocomplete="off">
+        <div id="cellList" class="celllist"></div></section>
+    </aside>
+    <main class="col-center">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="cameras" role="tab">Camera views</button>
+        <button class="tab" data-tab="geometry" role="tab">3D reconstruction</button>
+        <button class="tab" data-tab="calib" role="tab">Calibration</button>
+      </div>
+      <section class="panel tabpane active" id="pane-cameras">
+        <div class="panehead"><h3 id="camTitle">Synchronized frames</h3>
+          <div class="seg"><button data-mode="rgb" class="active">Image</button><button data-mode="mask">Mask</button><button data-mode="overlay">Overlay</button></div>
+        </div>
+        <div class="camgrid" id="camGrid"></div><div class="caption" id="camCaption"></div>
+      </section>
+      <section class="panel tabpane" id="pane-geometry">
+        <div class="panehead"><h3 id="geoTitle">Reconstructed surface</h3>
+          <div class="viewctl"><label class="switch"><input type="checkbox" id="autoRotate"><span></span>Auto-rotate</label>
+          <button class="btn small ghost" id="resetView">Reset view</button></div>
+        </div>
+        <canvas id="gl" width="860" height="460"></canvas><div class="caption" id="geoCaption"></div>
+      </section>
+      <section class="panel tabpane" id="pane-calib">
+        <div class="panehead"><h3>Estimated calibration &mdash; camera rig</h3></div>
+        <canvas id="rig" width="860" height="340"></canvas><div class="caption" id="rigCaption"></div>
+        <div id="calibTable"></div>
+      </section>
+      <section class="panel">
+        <div class="panehead"><h3>Inspection history</h3>
+          <input id="histFilter" class="filter narrow" type="search" placeholder="Search all runs&hellip;" autocomplete="off"></div>
+        <div id="historyTable"></div>
+        <div class="caption">Search matches cell id, trigger id, decision, and reason codes across all completed runs. Timestamps are station nanoseconds (epoch arbitrary per run).</div>
+      </section>
+    </main>
+    <aside class="col-right">
+      <section class="panel"><h3>Decision</h3><div id="decisionBody"></div></section>
+      <section class="panel"><h3>Measurements <span class="hdim">mm</span></h3><div id="measureBody"></div></section>
+      <section class="panel"><h3>Conveyor &amp; virtual PLC</h3><div id="eventBody"></div></section>
+      <section class="panel"><h3>Performance <span class="hdim">stored stage stamps</span></h3><div id="perfBody"></div></section>
+    </aside>
+  </div>
+  <div class="foot"><span id="footText">All values come from stored pipeline records.</span></div>
+</section>
+
+<script src="/static/api.js"></script>
+<script src="/static/diag.js"></script>
+<script src="/static/inspect.js"></script>
+<script type="module" src="/static/sim.js"></script>
+<script>
+  // Demo views. Workcell is the default.
+  function ctShowExp(name) {
+    document.querySelectorAll(".exptab").forEach((x) => {
+      x.classList.toggle("active", x.dataset.exp === name);
+      x.setAttribute("aria-selected", x.dataset.exp === name ? "true" : "false");
+    });
+    document.querySelectorAll(".exppane").forEach((p) => p.classList.toggle("active", p.id === "exp-" + name));
+    document.body.dataset.exp = name;
+    window.dispatchEvent(new CustomEvent("exp-shown", { detail: name }));
+  }
+  document.querySelectorAll(".exptab").forEach((t) => t.addEventListener("click", () => ctShowExp(t.dataset.exp)));
+  if (["inspect", "diag"].includes((location.hash || "").replace("#", ""))) ctShowExp(location.hash.replace("#", ""));
+  else document.body.dataset.exp = "sim";
+</script>
+</body>
+</html>

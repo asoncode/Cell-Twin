@@ -24,7 +24,14 @@ import numpy as np
 from celltwin.controls import ControllerAction, RejectedMessage, Trigger
 from celltwin.pipeline import InspectionResult, ResultStore
 from ui import data as ui_data
-from ui import figures as ui_figures
+
+try:
+    from ui import figures as ui_figures
+
+    _HAS_PLOTLY = True
+except ImportError:  # plotly absent: figure and app-render checks skip
+    ui_figures = None  # type: ignore[assignment]
+    _HAS_PLOTLY = False
 
 try:
     from streamlit.testing.v1 import AppTest
@@ -33,6 +40,12 @@ try:
 except ImportError:  # streamlit absent: headless AppTest checks skip
     AppTest = None  # type: ignore[assignment]
     _HAS_APPTEST = False
+
+needs_plotly = unittest.skipUnless(_HAS_PLOTLY, "plotly not installed")
+
+#: Absolute path to the dashboard entry point. Newer Streamlit resolves
+#: AppTest.from_file() relatives against the calling file, not the cwd.
+_APP_PATH = str(Path(__file__).resolve().parent.parent / "ui" / "app.py")
 
 RUN_ID = "run-9-ui"
 CRITERIA = {
@@ -420,6 +433,7 @@ def _history_entry(cell_id: str, decision: str,
     return {"result": record, "action": action_row}
 
 
+@needs_plotly
 class FigureTests(unittest.TestCase):
     def test_measurement_history_with_criteria_band(self) -> None:
         history = [
@@ -693,6 +707,7 @@ class LaunchTests(unittest.TestCase):
         self.assertLess(boot, min(package_imports))
         self.assertIn("sys.path.insert(0, str(_ROOT))", "\n".join(lines))
 
+    @needs_plotly
     def test_app_full_render_under_console_script_path(self) -> None:
         with tempfile.TemporaryDirectory() as name:
             run_dir = str(Path(name) / "run")
@@ -710,6 +725,7 @@ class LaunchTests(unittest.TestCase):
         self.assertNotIn("'dataframe': 0", counts)
         self.assertNotIn("'plotly_chart': 0", counts)
 
+    @needs_plotly
     def test_app_missing_db_error_under_console_script_path(self) -> None:
         with tempfile.TemporaryDirectory() as name:
             completed = _run_app_stubbed(str(Path(name) / "no-such-run"))
@@ -719,10 +735,11 @@ class LaunchTests(unittest.TestCase):
         self.assertIn("No results database", completed.stdout)
 
     @unittest.skipUnless(_HAS_APPTEST, "streamlit.testing.v1 not installed")
+    @needs_plotly
     def test_apptest_missing_db_error_state(self) -> None:
         assert AppTest is not None
         with tempfile.TemporaryDirectory() as name:
-            app = AppTest.from_file("ui/app.py", default_timeout=60)
+            app = AppTest.from_file(_APP_PATH, default_timeout=60)
             app.run()
             self.assertFalse(app.exception)
             # Hermetic even if an ambient demo database exists.
@@ -733,12 +750,13 @@ class LaunchTests(unittest.TestCase):
             any("No results database" in error.value for error in app.error))
 
     @unittest.skipUnless(_HAS_APPTEST, "streamlit.testing.v1 not installed")
+    @needs_plotly
     def test_apptest_full_render_with_real_database(self) -> None:
         assert AppTest is not None
         with tempfile.TemporaryDirectory() as name:
             run_dir = Path(name) / "run"
             build_database(run_dir)
-            app = AppTest.from_file("ui/app.py", default_timeout=120)
+            app = AppTest.from_file(_APP_PATH, default_timeout=120)
             app.run()
             self.assertFalse(app.exception)
             app.sidebar.text_input[0].set_value(str(run_dir)).run()
@@ -813,6 +831,7 @@ class RejectionOnlyTests(unittest.TestCase):
         self.assertEqual(alarms[0]["code"], "DUPLICATE_ID")
         self.assertEqual(alarms[0]["severity"], "warning")
 
+    @needs_plotly
     def test_app_rejection_only_run_shows_alarms(self) -> None:
         with tempfile.TemporaryDirectory() as name:
             run_dir = str(Path(name) / "run")
@@ -828,12 +847,13 @@ class RejectionOnlyTests(unittest.TestCase):
         self.assertNotIn("'plotly_chart': 0", counts)
 
     @unittest.skipUnless(_HAS_APPTEST, "streamlit.testing.v1 not installed")
+    @needs_plotly
     def test_apptest_rejection_only_run_keeps_tabs(self) -> None:
         assert AppTest is not None
         with tempfile.TemporaryDirectory() as name:
             run_dir = Path(name) / "run"
             build_rejection_only_database(run_dir)
-            app = AppTest.from_file("ui/app.py", default_timeout=120)
+            app = AppTest.from_file(_APP_PATH, default_timeout=120)
             app.run()
             self.assertFalse(app.exception)
             app.sidebar.text_input[0].set_value(str(run_dir)).run()
@@ -919,6 +939,7 @@ class InvalidTimingTests(unittest.TestCase):
         self.assertIn("LATE_ACTION", codes)
         self.assertNotIn("INVALID_TIMING", codes)
 
+    @needs_plotly
     def test_latency_figure_has_no_negative_bars(self) -> None:
         entry = _history_entry("cell-000001", "inconclusive", _measurement())
         entry["result"]["timing_ns"] = {
@@ -930,6 +951,7 @@ class InvalidTimingTests(unittest.TestCase):
             for value in trace.y:
                 self.assertTrue(value is None or value >= 0)
 
+    @needs_plotly
     def test_app_invalid_timing_banner(self) -> None:
         with tempfile.TemporaryDirectory() as name:
             run_dir = str(Path(name) / "run")

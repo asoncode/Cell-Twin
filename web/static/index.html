@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellTwin — Simulated Battery-Cell Inspection</title>
+<link rel="stylesheet" href="/static/common.css">
+<style>
+  body { background: #fff; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 96px 24px 72px; text-align: center; }
+  .venue { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 18px; }
+  h1 { font-size: clamp(44px, 7vw, 68px); font-weight: 700; margin: 0; letter-spacing: -0.035em; line-height: 1.02; }
+  .sub { font-size: 19px; color: var(--ink-2); max-width: 640px; line-height: 1.6; margin: 20px auto 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 56px 0 0; text-align: left; }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 24px 24px 22px; border-radius: var(--radius-lg);
+    background: var(--bg); color: var(--ink);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { text-decoration: none; background: var(--hover); color: var(--ink); }
+  .card .t { font-size: 20px; font-weight: 650; letter-spacing: -0.015em; display: flex; justify-content: space-between; align-items: center; }
+  .card .t svg { width: 18px; height: 18px; color: var(--faint); transition: transform 0.15s ease, color 0.15s ease; }
+  .card:hover .t svg { transform: translateX(3px); color: var(--accent); }
+  .card .d { font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .result { margin: 40px auto 0; max-width: 700px; font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+  .fine { font-size: 13px; color: var(--muted); max-width: 640px; margin: 40px auto 0; line-height: 1.65; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .wrap { padding-top: 64px; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#2546f0" stroke-width="2.4"/><circle cx="12" cy="12" r="3.6" fill="#2546f0"/></svg>
+    CellTwin
+  </a>
+  <nav class="navlinks"><a href="/demo">Demo</a><a href="/research">Research</a></nav>
+</header>
+<main class="wrap">
+  <p class="venue">CPU-only &middot; simulation only &middot; Python backend</p>
+  <h1>CellTwin</h1>
+  <p class="sub">A virtual 3D vision station that photographs synthetic battery cells from four
+  cameras, measures them, and decides pass, fail or hold. Every number on this site comes from
+  real pipeline outputs.</p>
+  <div class="cards">
+    <a class="card" href="/demo">
+      <span class="t">Interactive demo
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="d">Watch cells move through a 3D workcell, open any cell's images and point cloud, or run a fresh inspection.</span>
+    </a>
+    <a class="card" href="/research">
+      <span class="t">Research
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="d">Methods, architecture, and the held-out protocol-2.0 comparison, with limitations and reproduction commands.</span>
+    </a>
+  </div>
+  <p class="result">On held-out seeds, the v2 estimators pass 6/6 nominal cells and detect 15/16
+  clearly defective observable parts with zero beyond-tolerance passes; the frozen v1 baseline
+  stays all-inconclusive. See the <a href="/research#results">results</a> and
+  <a href="/research#limitations">limitations</a>.</p>
+  <p class="fine">Simulation only. Not a Tesla product; no affiliation with Tesla, Inc.
+  Dimensions, tolerances, and benchmarks are illustrative synthetic values, not manufacturer
+  specifications or physical validation. All lengths in millimeters; all station timestamps
+  in integer nanoseconds.</p>
+</main>
+</body>
+</html>

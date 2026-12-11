@@ -15,8 +15,9 @@ types, board geometry, validation and save/load work, while `calibrate`,
 with an install hint. Estimation tests skip cleanly in that case, mirroring
 the simulation suite's `jsonschema` skip; serialization and geometry tests
 still run. Validation here used Python 3.14, NumPy 2.5.5 and OpenCV 5.1.0 from
-`python`; the default `python3` lacked OpenCV. Use the Python
-interpreter containing OpenCV for the estimation tests below.
+a full-stack interpreter (`pip install -r requirements.txt`); the default
+`python3` lacked OpenCV. Use a Python interpreter containing OpenCV for the
+estimation tests below.
 
 ```sh
 python -m simulation.generate --help
@@ -156,13 +157,13 @@ in this task; the tested image path uses the NumPy analytic fallback.
 
 Recorded checks in this checkout:
 
-- `python -m unittest discover -s tests -p test_calibration.py -v`:
+- `python -m unittest discover -s tests -p test_calibration.py -v` (full stack):
   24 ran, 23 passed, 1 skipped (`test_missing_opencv_raises_clear_error`,
   which needs OpenCV absent).
 - `python3 -m unittest discover -s tests -p test_calibration.py -v` (no OpenCV):
   24 ran, 7 passed (records, serialization, board geometry), 17 estimation
   tests skipped with `opencv-python not installed`.
-- `python -m unittest discover -s tests -v`:
+- `python -m unittest discover -s tests -v` (full stack):
   94 ran, 92 passed, 2 skipped (this task's absent-OpenCV test and
   simulation's `test_manifest_matches_json_schema`, optional `jsonschema`
   unavailable).

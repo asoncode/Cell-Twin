@@ -214,14 +214,33 @@ CAPTURE_POSES: tuple[tuple[tuple[float, float, float], float, float, float], ...
 )
 
 
-def capture_poses(n: int) -> list[tuple[np.ndarray, np.ndarray]]:
+# V2 capture poses: stronger tilts (up to 19 deg) for focal-length
+# observability. V1's near-coplanar boards leave a focal/depth ambiguity of
+# ~2% that low board RMS cannot see. Five of 28 views clip the board at
+# 640x480 (deterministic per pose), but every camera keeps the reference
+# plus at least three tilted views, satisfying the >=4-view gate with
+# stronger perspective diversity than v1. The default table is unchanged.
+CAPTURE_POSES_V2: tuple[tuple[tuple[float, float, float], float, float, float], ...] = (
+    ((0.0, 0.0, 50.0), 10.0, 17.0, -10.0),
+    ((12.0, -8.0, 62.0), -18.0, -14.0, 17.0),
+    ((-12.0, 10.0, 58.0), 30.0, 19.0, 7.0),
+    ((0.0, -8.0, 60.0), 100.0, -12.0, -17.0),
+    ((8.0, 8.0, 60.0), 160.0, 15.0, -12.0),
+    ((0.0, -8.0, 68.0), -22.0, -17.0, 10.0),
+)
+
+
+def capture_poses(n: int, style: str = "v1") -> list[tuple[np.ndarray, np.ndarray]]:
     """Reference pose first, then raised/tilted poses (world mm)."""
-    if not 1 <= n <= 1 + len(CAPTURE_POSES):
-        raise ValueError(f"bad capture count (1..{1 + len(CAPTURE_POSES)}): {n!r}")
+    table = CAPTURE_POSES if style == "v1" else CAPTURE_POSES_V2 if style == "v2" else None
+    if table is None:
+        raise ValueError(f"bad capture style ('v1' or 'v2'): {style!r}")
+    if not 1 <= n <= 1 + len(table):
+        raise ValueError(f"bad capture count (1..{1 + len(table)}): {n!r}")
     poses = [
         (REFERENCE_R_WORLD_FROM_BOARD.copy(), REFERENCE_T_WORLD_FROM_BOARD_MM.copy())
     ]
-    for center, yaw, tx, ty in CAPTURE_POSES[: max(0, n - 1)]:
+    for center, yaw, tx, ty in table[: max(0, n - 1)]:
         poses.append(board_pose(center, yaw, tx, ty))
     return poses
 

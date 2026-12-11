@@ -16,11 +16,16 @@
   ratings, or accuracy claims about real parts.
 - Third-party software is limited to the permissive-licensed libraries listed
   in [LICENSES.md](LICENSES.md) (NumPy, SciPy, OpenCV, Pillow, Streamlit,
-  Plotly). Their respective copyright holders retain their rights; see their
-  distributions for full license texts.
-- No third-party datasets, images, fonts, artwork, or model weights are
-  included or required.
-- This release was produced by an automated multi-agent build harness whose
-  instructions are preserved in [agent-build.md](agent-build.md). The harness
-  is part of the repository history, not a claim about how the code must be
-  maintained going forward.
+  Plotly as installed dependencies; Three.js r160 (MIT) and the Figtree and
+  DM Mono fonts (SIL OFL 1.1) vendored for the website, with their license
+  texts alongside). Their copyright holders retain their rights.
+- No third-party datasets, images, artwork, or model weights are included or
+  required. All images in the repository and on the website are CellTwin's own
+  synthetic renders or screenshots of the CellTwin website.
+- Development provenance: CellTwin was conceived, designed, architected
+  and substantially implemented by its author (asoncode), including the
+  scientific methodology and reconstruction architecture. AI-assisted
+  development tools supported portions of software implementation, testing,
+  debugging, review and integration (an orchestrated multi-agent build
+  harness, and later Claude Code for the website and release preparation).
+  The internal build harness is not part of this public repository.

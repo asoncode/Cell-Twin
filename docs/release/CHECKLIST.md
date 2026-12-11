@@ -1,5 +1,10 @@
 # Public release checklist
 
+> Historical checklist from the v1.0 release (before the website and the protocol 2.0
+> study). Since then the website vendors Three.js and two fonts, and the v2 estimators
+> separate pass from fail; see the [README](../../README.md) and [LICENSES.md](LICENSES.md)
+> for the current state.
+
 Status at release-task time. The owner must confirm the owner-only items;
 nothing here publishes, pushes, or deploys anything automatically.
 

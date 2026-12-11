@@ -51,6 +51,12 @@ DEFAULT_CRITERIA: dict = {
 OVALITY_CRITERION: dict = {
     'ovality_mm': Criterion(0.0, 0.15),
 }
+# v2 local-defect criterion (mm), same illustrative tolerance. The bulge
+# feature reads the debiased max outward wall deviation (nominal 0.0);
+# dev separation is null <= 0.05 vs defect >= 0.24 (STUDY2.md).
+BULGE_CRITERION: dict = {
+    'bulge_max_mm': Criterion(0.0, 0.15),
+}
 
 _QUANTITIES = ('diameter_mm', 'height_mm', 'ovality_mm')
 

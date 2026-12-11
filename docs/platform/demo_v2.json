@@ -1,0 +1,11 @@
+{
+  "estimator": "v2",
+  "inspection_budget_ns": 10000000000,
+  "voxel_size_mm": 1.0,
+  "criteria": {
+    "diameter_mm": {"nominal": 46.0, "tolerance": 0.15},
+    "height_mm": {"nominal": 80.0, "tolerance": 0.15},
+    "ovality_mm": {"nominal": 0.0, "tolerance": 0.15},
+    "bulge_max_mm": {"nominal": 0.0, "tolerance": 0.15}
+  }
+}

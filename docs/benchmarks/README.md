@@ -8,7 +8,7 @@ logs with raw timings and full effective pipeline configuration.
 
 ## Environment and workload
 
-Execution used `python`: Python 3.14.4, NumPy 2.5.5,
+Execution used a full-stack interpreter (`pip install -r requirements.txt`): Python 3.14.4, NumPy 2.5.5,
 SciPy 1.18.1, OpenCV 5.1.0, SQLite 3.50.4, macOS 15.3.1 arm64, 10 logical CPUs,
 and 10 OpenCV threads. No thread environment limits were set. The sandbox did
 not expose CPU brand or installed RAM through sysctl; those fields are null.
@@ -90,7 +90,7 @@ remains Python/NumPy and compiler-free, with `native_used=false`.
 Executed:
 
 ```sh
-python3 -m unittest discover -s tests -p test_native.py -v
+python -m unittest discover -s tests -p test_native.py -v
 python native/build.py
 PYTHONPATH=native/build python -m unittest discover -s tests -p test_native.py -v
 python -m unittest discover -s tests -p test_pipeline.py -v

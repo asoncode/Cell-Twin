@@ -162,6 +162,8 @@ class StaticIsolationTests(QABase):
     INFERENCE_FILES = [
         "vision/calibration/__init__.py", "vision/metrology/__init__.py",
         "vision/reconstruction/__init__.py", "vision/runtime/__init__.py",
+        "vision/calibration_v2.py", "vision/reconstruction_v2.py",
+        "vision/metrology_v2.py",
         "celltwin/__init__.py", "celltwin/controls.py", "celltwin/metrology.py",
         "celltwin/pipeline/__init__.py", "celltwin/pipeline/clock.py",
         "celltwin/pipeline/config.py", "celltwin/pipeline/frames.py",
@@ -234,6 +236,13 @@ class StaticIsolationTests(QABase):
             "vision/reconstruction/__init__.py": {"vision.calibration"},
             "vision/metrology/__init__.py": {"vision.calibration",
                                              "vision.reconstruction"},
+            "vision/calibration_v2.py": {"vision.calibration"},
+            "vision/reconstruction_v2.py": {"vision.calibration",
+                                            "vision.reconstruction"},
+            "vision/metrology_v2.py": {"vision.calibration",
+                                       "vision.reconstruction",
+                                       "vision.reconstruction_v2",
+                                       "vision.metrology"},
             "vision/runtime/__init__.py": {"celltwin.pipeline"},
             "celltwin/controls.py": {"celltwin.metrology"},
             "celltwin/metrology.py": set(),
@@ -244,7 +253,8 @@ class StaticIsolationTests(QABase):
         pipeline_allowed = {"celltwin.controls", "celltwin.metrology",
                             "celltwin.pipeline", "simulation.manifest",
                             "vision.calibration", "vision.metrology",
-                            "vision.reconstruction"}
+                            "vision.reconstruction", "vision.calibration_v2",
+                            "vision.metrology_v2", "vision.reconstruction_v2"}
         roots = ("simulation", "vision", "celltwin", "controls", "benchmarks",
                  "ui", "tests", "scripts", "native", "orchestration")
         for rel in self.INFERENCE_FILES:

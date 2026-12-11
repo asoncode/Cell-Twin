@@ -1,0 +1,218 @@
+/* CellTwin website: shared tokens, type, and components.
+   Figtree (UI + prose) and DM Mono (readouts), both OFL, vendored in fonts/. */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("fonts/figtree.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dmmono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/dmmono-500.woff2") format("woff2");
+}
+
+:root {
+  --sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #f3f4f7;
+  --hover: #eef0f4;
+  --ink: #0f1217;
+  --ink-2: #3a414c;
+  --muted: #6b7380;
+  --faint: #a3a9b3;
+  --line: #e4e7ec;
+  --line-soft: #eef0f3;
+  --accent: #2546f0;          /* cobalt */
+  --accent-ink: #1a34c4;
+  --accent-soft: #ebeffe;
+
+  --pass: #0f8a5f;
+  --pass-bg: #e7f6ef;
+  --fail: #d03b3b;
+  --fail-bg: #fdecec;
+  --inconclusive: #a8680f;
+  --inconclusive-bg: #fdf3e2;
+  --hold: #5a4bd1;
+  --hold-bg: #efedfc;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 2px rgba(15, 18, 23, 0.04), 0 4px 16px rgba(15, 18, 23, 0.06);
+  --shadow-lg: 0 2px 6px rgba(15, 18, 23, 0.05), 0 16px 40px rgba(15, 18, 23, 0.10);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { letter-spacing: -0.015em; }
+::selection { background: #d5ddfd; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+code, .mono {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { background: #2a2f38; color: #fff; text-decoration: none; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.primary { background: var(--accent); }
+.btn.primary:hover { background: var(--accent-ink); }
+.btn.ghost {
+  background: var(--panel);
+  color: var(--ink-2);
+  border-color: var(--line);
+  font-weight: 500;
+}
+.btn.ghost:hover { border-color: var(--faint); color: var(--ink); background: var(--panel); }
+.btn.small { padding: 7px 12px; font-size: 13px; }
+.btn svg { width: 15px; height: 15px; flex: none; }
+
+/* ---- status badges: soft pill with a dot ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 9px 5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-transform: capitalize;
+  background: var(--panel-2);
+  color: var(--ink-2);
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.pass, .badge.continue { background: var(--pass-bg); color: var(--pass); }
+.badge.fail, .badge.reject { background: var(--fail-bg); color: var(--fail); }
+.badge.inconclusive { background: var(--inconclusive-bg); color: var(--inconclusive); }
+.badge.hold { background: var(--hold-bg); color: var(--hold); }
+
+/* ---- data tables ---- */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.data th {
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+table.data td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+table.data tr:last-child td { border-bottom: none; }
+table.data tbody tr:hover td { background: var(--panel-2); }
+table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---- notices ---- */
+.notice {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  border-radius: var(--radius);
+}
+.notice.warn { background: var(--inconclusive-bg); border-color: transparent; }
+.notice.err { background: var(--fail-bg); border-color: transparent; color: var(--fail); }
+.empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+
+/* ---- top navigation ---- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.brand:hover { color: var(--ink); text-decoration: none; }
+.brand svg { width: 22px; height: 22px; flex: none; }
+.navlinks { display: flex; gap: 4px; margin-left: auto; }
+.navlinks a {
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+.navlinks a:hover { color: var(--ink); background: var(--hover); text-decoration: none; }
+.navlinks a.active { color: var(--ink); background: var(--panel-2); }
+
+/* Static export (html[data-static]) vs local Python server. */
+html[data-static] .server-only { display: none !important; }
+html:not([data-static]) .static-only { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

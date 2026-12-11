@@ -203,9 +203,8 @@ Invalid values raise `ValueError` at construction.
 ## Reproduce and measured checks
 
 ```sh
-python3 -m unittest tests.test_metrology -v
 python -m unittest tests.test_metrology -v
-python3 -m unittest discover -s tests
+python -m unittest discover -s tests
 ```
 
 58 metrology tests pass on both interpreters (2 SciPy-parity tests skip

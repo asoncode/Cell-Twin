@@ -12,7 +12,9 @@ from celltwin.metrology import Decision, inspect_detailed
 from simulation.manifest import PublicRun
 from vision.calibration import CalibrationSet, save_calibration
 from vision.metrology import MeasurementResult, measure
+from vision.metrology_v2 import measure2
 from vision.reconstruction import reconstruct, save_reconstruction
+from vision.reconstruction_v2 import reconstruct2
 from .clock import Clock
 from .config import PipelineConfig
 from .replay import Acquisition, ReplaySource
@@ -188,8 +190,12 @@ class InspectionPipeline:
                     with self.store.connection:
                         self.store.transition(trigger, state, 'ACQUIRED', frames.acquired_ns)
                     state = 'ACQUIRED'
-                    rec = reconstruct(frames, self.calibration, self.backgrounds,
-                                      self.config.reconstruction_config())
+                    if self.config.estimator == 'v2':
+                        rec = reconstruct2(frames, self.calibration, self.backgrounds,
+                                           self.config.reconstruction_config())
+                    else:
+                        rec = reconstruct(frames, self.calibration, self.backgrounds,
+                                          self.config.reconstruction_config())
                     timing['reconstructed_ns'] = self.clock.now_ns()
                     if (rec.run_id, rec.trigger_id, rec.cell_id) != (
                             trigger.run_id, trigger.trigger_id, trigger.cell_id):
@@ -201,7 +207,10 @@ class InspectionPipeline:
                         save_reconstruction(rec, self.output_root /
                             f'derived/reconstruction/{trigger.cell_id}.npz')
                         if not cancelled():
-                            measured = measure(rec, self.calibration)
+                            if self.config.estimator == 'v2':
+                                measured = measure2(rec, self.calibration)
+                            else:
+                                measured = measure(rec, self.calibration)
                             timing['measured_ns'] = self.clock.now_ns()
                             if (measured.run_id, measured.trigger_id, measured.cell_id) != (
                                     trigger.run_id, trigger.trigger_id, trigger.cell_id):

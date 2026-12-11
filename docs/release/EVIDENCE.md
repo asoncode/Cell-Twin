@@ -1,5 +1,11 @@
 # Release verification evidence
 
+> Historical evidence from the v1.0 release (before the website and the protocol 2.0
+> study). Since then the website vendors Three.js and two fonts, the v2 estimators
+> separate pass from fail, and the `test_ui` Plotly loader error below is fixed
+> (plotly-gated checks now skip with `plotly not installed`); see the
+> [README](../../README.md) and [LICENSES.md](LICENSES.md) for the current state.
+
 Commands below were executed by the release task in the candidate checkout on
 macOS arm64. No single interpreter on this host carries both the vision stack
 (NumPy/SciPy/OpenCV) and the UI stack (Streamlit/Plotly), so results are
